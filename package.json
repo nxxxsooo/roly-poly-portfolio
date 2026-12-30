@@ -1,0 +1,51 @@
+{
+  "name": "roly-poly-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "author": "Mingjian Shao",
+  "description": "A personal site template with a draggable figure.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.14.0",
+    "@mdx-js/mdx": "^3.1.1",
+    "gray-matter": "^4.0.3",
+    "hast-util-to-html": "^9.0.7",
+    "image-size": "^2.4.0",
+    "mdast-util-mdx-jsx": "^3.2.0",
+    "mermaid": "^13.0.0",
+    "next": "^15.5.29",
+    "react": "19.0.9",
+    "react-dom": "19.0.9",
+    "react-icons": "^5.5.0",
+    "react-photo-album": "^3.6.2",
+    "remark-gfm": "^4.0.1",
+    "remark-mdx": "^3.1.1",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
+    "shiki": "^4.8.2",
+    "three": "0.170.0",
+    "transliteration": "^2.3.5",
+    "unified": "^11.0.5",
+    "yet-another-react-lightbox": "^3.33.3"
+  },
+  "devDependencies": {
+    "@types/hast": "^3.0.5",
+    "@types/mdast": "^4.0.4",
+    "@types/mdx": "^2.0.14",
+    "@types/node": "^20.17.30",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.8.3"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "^8.5.35"
+    }
+  },
+  "license": "MIT"
+}

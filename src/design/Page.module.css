@@ -1,0 +1,7 @@
+/* Page shell: edge to edge, sections do their own spacing. */
+.page {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  background: var(--mj-bg);
+}

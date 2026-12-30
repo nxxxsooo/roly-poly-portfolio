@@ -1,0 +1,208 @@
+.timeline {
+  --milestone-accent: color-mix(in srgb, var(--mj-field-deep) 75%, var(--mj-ink));
+  padding: var(--mj-space-6) 0;
+  scroll-margin-top: 96px;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--mj-space-4);
+  margin-bottom: var(--mj-space-7);
+  text-align: center;
+}
+
+.label {
+  margin: 0;
+  padding: 6px 14px;
+  border: 1px solid var(--mj-line-strong);
+  border-radius: var(--mj-radius-pill);
+  color: var(--mj-text);
+  background: var(--mj-surface);
+  font-size: var(--mj-text-small);
+  font-weight: var(--mj-weight-strong);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--mj-text-heading);
+  font-weight: var(--mj-weight-display);
+  letter-spacing: var(--mj-track-title);
+  line-height: var(--mj-leading-tight);
+  text-wrap: balance;
+}
+
+.list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mj-space-6);
+  max-width: 768px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.list::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 1px);
+  width: 2px;
+  background: var(--mj-line-strong);
+  content: "";
+}
+
+.row {
+  position: relative;
+  opacity: 1;
+  transform: none;
+}
+
+.dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border: 4px solid var(--mj-surface);
+  border-radius: 50%;
+  background: var(--mj-field-deep);
+  transition: transform 200ms var(--mj-ease);
+}
+
+.card {
+  box-sizing: border-box;
+  width: 45%;
+  padding: var(--mj-space-5);
+  border: 1px solid var(--mj-line);
+  border-radius: var(--mj-radius-m);
+  background: var(--mj-surface);
+  box-shadow: 0 4px 12px rgb(20 16 58 / 5%);
+  transition: border-color 200ms var(--mj-ease), box-shadow 200ms var(--mj-ease);
+}
+
+.item:nth-child(odd) .card {
+  margin-right: auto;
+  text-align: right;
+}
+
+.item:nth-child(even) .card {
+  margin-left: auto;
+  text-align: left;
+}
+
+.year {
+  color: var(--milestone-accent);
+  font-size: var(--mj-text-small);
+  font-weight: var(--mj-weight-strong);
+}
+
+.cardTitle {
+  margin: var(--mj-space-2) 0;
+  font-size: 20px;
+  font-weight: var(--mj-weight-strong);
+  letter-spacing: var(--mj-track-title);
+  line-height: var(--mj-leading-tight);
+  text-wrap: balance;
+}
+
+.description {
+  margin: 0;
+  font-size: var(--mj-text-small);
+  line-height: var(--mj-leading-body);
+  color: var(--mj-text-weak);
+}
+
+.link {
+  display: inline-block;
+  margin-top: var(--mj-space-3);
+  padding: var(--mj-space-1) 0;
+  color: var(--mj-text);
+  font-size: var(--mj-text-small);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.link + .link {
+  margin-left: var(--mj-space-4);
+}
+
+.link:focus-visible {
+  outline: 3px solid var(--mj-focus);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+@media (hover: hover) {
+  .item:hover .dot {
+    transform: scale(1.5);
+  }
+
+  .item:hover .card {
+    border-color: var(--mj-field-deep);
+    box-shadow: 0 8px 24px rgb(20 16 58 / 10%);
+  }
+}
+
+.item:focus-within .dot {
+  transform: scale(1.5);
+}
+
+.item:focus-within .card {
+  border-color: var(--mj-field-deep);
+  box-shadow: 0 8px 24px rgb(20 16 58 / 10%);
+}
+
+/* Only enhanced, offscreen content starts hidden; the default/SSR state stays visible. */
+.timeline[data-motion="pending"] .row {
+  opacity: 0;
+  transform: translateY(20px) scale(0.8);
+}
+
+.timeline[data-motion="playing"] .row {
+  transition: opacity 600ms ease-out, transform 700ms cubic-bezier(0.16, 1.35, 0.3, 1);
+  transition-delay: calc(var(--milestone-index) * 200ms);
+}
+
+@media (max-width: 639px) {
+  .list {
+    padding-left: 28px;
+  }
+
+  .list::before {
+    left: 6px;
+  }
+
+  .dot {
+    left: -21px;
+  }
+
+  .item:nth-child(n) .card {
+    width: 100%;
+    padding: var(--mj-space-4);
+    margin: 0;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline[data-motion] .row {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .dot,
+  .card {
+    transition: none;
+  }
+
+  .item:hover .dot,
+  .item:focus-within .dot {
+    transform: none;
+  }
+}

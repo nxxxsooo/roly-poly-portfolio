@@ -1,0 +1,9 @@
+.below {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mj-section);
+  width: 100%;
+  max-width: calc(var(--mj-content-width) + 2 * var(--mj-gutter));
+  margin: 0 auto;
+  padding: var(--mj-section) var(--mj-gutter);
+}

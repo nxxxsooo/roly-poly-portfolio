@@ -1,0 +1,115 @@
+/*
+ * Design tokens. One place, prefixed --mj-; every page reads only these. See ./README.md.
+ * Source: the accepted hero prototype (orange field, cream paper, ink type, lime/pink/violet accents).
+ */
+:root {
+  /* ---- colour: palette ---- */
+  --mj-field: #ff6a3d; /* the orange field */
+  --mj-field-deep: #f0491f;
+  --mj-field-glow: #ff9a6b;
+  --mj-ink: #14103a;
+  --mj-cream: #ffe9cf;
+  --mj-paper: #fff6ea; /* raised surface on cream */
+  --mj-lime: #c9f13d;
+  --mj-pink: #ff9ecb;
+  --mj-violet: #2a1f66;
+
+  /* ---- colour: roles (use these in components) ---- */
+  --mj-bg: var(--mj-cream);
+  --mj-surface: var(--mj-paper);
+  --mj-text: var(--mj-ink);
+  --mj-text-weak: rgb(20 16 58 / 72%); /* 6.5:1 on --mj-bg */
+  --mj-line: rgb(20 16 58 / 16%);
+  --mj-line-strong: rgb(20 16 58 / 32%);
+  --mj-on-field: var(--mj-ink);
+  --mj-focus: var(--mj-ink);
+  --mj-tone: var(--mj-field); /* the colour of the current section, see [data-color] */
+  --mj-on-tone: var(--mj-ink);
+
+  /* ---- type ---- */
+  --mj-font-sans: "Avenir Next", "Helvetica Neue", "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  --mj-font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --mj-weight-regular: 500;
+  --mj-weight-strong: 700;
+  --mj-weight-display: 800;
+  --mj-text-display: clamp(56px, 8.4vw, 132px);
+  --mj-text-title: clamp(28px, 4vw, 52px);
+  --mj-text-heading: clamp(22px, 2.4vw, 30px);
+  --mj-text-lede: clamp(16px, 1.45vw, 21px);
+  --mj-text-body: 17px;
+  --mj-text-small: 14px;
+  --mj-text-read: clamp(18.5px, 1.5vw, 21px); /* running text of an article */
+  --mj-text-read-lead: clamp(23px, 2.2vw, 31px);
+  --mj-text-read-h2: clamp(32px, 3.7vw, 52px);
+  --mj-text-read-h3: clamp(25px, 2.3vw, 32px);
+  --mj-track-display: -0.045em;
+  --mj-track-title: -0.03em;
+  --mj-track-body: -0.005em;
+  --mj-leading-display: 0.9;
+  --mj-leading-tight: 1.15;
+  --mj-leading-body: 1.5;
+
+  /* ---- spacing (4px base) ---- */
+  --mj-space-1: 4px;
+  --mj-space-2: 8px;
+  --mj-space-3: 12px;
+  --mj-space-4: 16px;
+  --mj-space-5: 24px;
+  --mj-space-6: 32px;
+  --mj-space-7: 48px;
+  --mj-space-8: 72px;
+  --mj-space-9: 96px;
+  --mj-gutter: clamp(24px, 5.6vw, 96px); /* page side padding */
+  --mj-section: clamp(48px, 8vw, 120px); /* vertical rhythm between sections */
+  --mj-cover-overlap: clamp(40px, 9vw, 136px); /* article cover over its band */
+  --mj-measure: 62ch;
+  --mj-content-width: 1080px;
+  --mj-article-width: 1248px;
+  --mj-reading-width: 780px;
+
+  /* ---- radius ---- */
+  --mj-radius-s: 10px;
+  --mj-radius-m: 16px;
+  --mj-radius-l: 22px;
+  --mj-radius-pill: 999px;
+
+  /* ---- buttons ---- */
+  --mj-btn-height: 54px;
+  --mj-btn-padding-x: 28px;
+  --mj-btn-border: 2px;
+  --mj-btn-font: 700 16px/1 var(--mj-font-sans);
+  --mj-btn-lift: 6px; /* hover: rises 2px and casts this hard shadow */
+  --mj-btn-height-sm: 40px;
+  --mj-btn-padding-x-sm: 18px;
+
+  /* ---- motion ---- */
+  --mj-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --mj-duration: 0.18s;
+}
+
+/* A part of a page that takes one palette colour: article sections and their contents entries. */
+[data-color="lime"] {
+  --mj-tone: var(--mj-lime);
+}
+
+[data-color="field"] {
+  --mj-tone: var(--mj-field);
+}
+
+[data-color="pink"] {
+  --mj-tone: var(--mj-pink);
+}
+
+[data-color="violet"] {
+  --mj-tone: var(--mj-violet);
+  --mj-on-tone: var(--mj-cream);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --mj-btn-height: 48px;
+    --mj-btn-padding-x: 16px;
+    --mj-btn-font: 700 15px/1 var(--mj-font-sans);
+    --mj-text-body: 16px;
+  }
+}

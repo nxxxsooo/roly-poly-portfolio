@@ -1,0 +1,31 @@
+.scope[data-locale="en"] [data-lang="zh"],
+.scope[data-locale="zh"] [data-lang="en"] {
+  display: none;
+}
+
+.toggle {
+  display: inline-flex;
+  border: 2px solid var(--mj-ink);
+  border-radius: var(--mj-radius-pill);
+}
+
+.option {
+  min-height: 36px;
+  padding: 0 var(--mj-space-4);
+  border: 0;
+  border-radius: var(--mj-radius-pill);
+  font: 700 14px/1 var(--mj-font-sans);
+  color: var(--mj-ink);
+  background: transparent;
+  cursor: pointer;
+}
+
+.option[aria-pressed="true"] {
+  color: var(--mj-cream);
+  background: var(--mj-ink);
+}
+
+.option:focus-visible {
+  outline: 3px solid var(--mj-focus);
+  outline-offset: 3px;
+}

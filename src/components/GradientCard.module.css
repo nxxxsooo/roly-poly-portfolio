@@ -1,0 +1,43 @@
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mj-space-3);
+  max-width: var(--mj-reading-width);
+  margin: 2em 0;
+}
+
+.card {
+  padding: var(--mj-space-5);
+  border-radius: var(--mj-radius-l);
+  font-size: 0.92em;
+  color: var(--mj-ink);
+  background: var(--mj-lime);
+}
+
+.card[data-variant="purple"] {
+  background: var(--mj-pink);
+}
+
+.card[data-variant="pink"] {
+  background: var(--mj-field);
+}
+
+.card strong {
+  display: block;
+  margin-bottom: var(--mj-space-2);
+  font-size: 1.2em;
+}
+
+.group .card p {
+  margin: 0;
+}
+
+.arrow {
+  font-size: 16px;
+  text-align: center;
+  color: var(--mj-text-weak);
+}
+
+.group .arrow p {
+  margin: 0;
+}

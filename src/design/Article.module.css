@@ -1,0 +1,97 @@
+.body {
+  max-width: calc(var(--mj-article-width) + 2 * var(--mj-gutter));
+  margin: 0 auto;
+  padding: 0 var(--mj-gutter) var(--mj-section);
+}
+
+/* the cover sits across the edge of the coloured band */
+.cover {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1200 / 630;
+  margin-top: calc(-1 * var(--mj-cover-overlap));
+  margin-bottom: clamp(48px, 7vw, 104px);
+  border-radius: var(--mj-radius-l);
+  background: var(--mj-surface);
+}
+
+.cover img {
+  object-fit: cover;
+}
+
+/* full-frame terminal captures keep their edges */
+.cover[data-fit="contain"] {
+  border-radius: 0;
+  background: #282a36;
+}
+
+.cover[data-fit="contain"] img {
+  object-fit: contain;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 208px minmax(0, 1fr);
+  gap: clamp(40px, 5vw, 72px);
+}
+
+.reading {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.after {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mj-space-6);
+  max-width: var(--mj-reading-width);
+  margin-top: var(--mj-section);
+}
+
+.more {
+  margin-top: var(--mj-section);
+}
+
+.moreTitle {
+  margin: 0 0 var(--mj-space-6);
+  font-size: var(--mj-text-title);
+  font-weight: var(--mj-weight-display);
+  letter-spacing: var(--mj-track-title);
+  line-height: var(--mj-leading-tight);
+}
+
+/* how far into the article you are; browsers without scroll timelines leave it out */
+.progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .progress {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 20;
+    display: block;
+    height: 6px;
+    background: var(--mj-ink);
+    transform-origin: left;
+    animation: progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (max-width: 1000px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--mj-space-7);
+  }
+
+  .reading {
+    grid-column: 1;
+  }
+}

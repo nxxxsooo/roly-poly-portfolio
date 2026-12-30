@@ -1,0 +1,61 @@
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mj-space-3);
+}
+
+.forAi {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--mj-space-4);
+  padding: var(--mj-space-5);
+  border-radius: var(--mj-radius-l);
+  color: var(--mj-ink);
+  background: var(--mj-lime);
+}
+
+.forAi h2 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: var(--mj-weight-display);
+  letter-spacing: var(--mj-track-title);
+}
+
+.forAi p {
+  margin: 0;
+  font-size: 18px;
+  line-height: var(--mj-leading-body);
+}
+
+.forAi details {
+  width: 100%;
+}
+
+.forAi summary {
+  font-size: 15px;
+  font-weight: var(--mj-weight-strong);
+  cursor: pointer;
+}
+
+.forAi pre {
+  max-height: 480px;
+  margin: var(--mj-space-4) 0 0;
+  overflow: auto;
+  font-family: var(--mj-font-mono);
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.rss {
+  margin: 0;
+  font-size: 15px;
+  color: var(--mj-text-weak);
+}
+
+.rss a {
+  color: var(--mj-text);
+  text-underline-offset: 4px;
+}

@@ -1,0 +1,74 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+  font-family: var(--mj-font-sans);
+  color: var(--mj-text);
+  background: var(--mj-bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  margin: 0;
+}
+
+main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  color: var(--mj-cream);
+  background: var(--mj-ink);
+}
+
+.skip-link {
+  position: fixed;
+  top: var(--mj-space-3);
+  left: var(--mj-space-3);
+  z-index: 20;
+  padding: var(--mj-space-3) var(--mj-space-4);
+  border-radius: var(--mj-radius-s);
+  font-weight: var(--mj-weight-strong);
+  color: var(--mj-cream);
+  text-decoration: none;
+  background: var(--mj-ink);
+  transform: translateY(-150%);
+  transition: transform var(--mj-duration) var(--mj-ease);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .skip-link {
+    transition: none;
+  }
+}

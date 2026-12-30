@@ -1,0 +1,49 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--mj-section) var(--mj-gutter);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--mj-space-5);
+  width: 100%;
+  max-width: var(--mj-content-width);
+  margin: 0 auto;
+  padding: var(--mj-space-8) var(--mj-space-7);
+  border: var(--mj-btn-border) solid var(--mj-ink);
+  border-radius: var(--mj-radius-l);
+  background: var(--mj-field);
+}
+
+.code {
+  margin: 0;
+  font-size: var(--mj-text-display);
+  font-weight: var(--mj-weight-display);
+  letter-spacing: var(--mj-track-display);
+  line-height: var(--mj-leading-display);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--mj-text-title);
+  font-weight: var(--mj-weight-display);
+  letter-spacing: var(--mj-track-title);
+  line-height: var(--mj-leading-tight);
+  text-wrap: balance;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mj-space-3);
+}
+
+@media (max-width: 760px) {
+  .card {
+    padding: var(--mj-space-7) var(--mj-space-5);
+  }
+}

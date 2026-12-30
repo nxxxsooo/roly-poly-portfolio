@@ -1,0 +1,78 @@
+.contents {
+  position: sticky;
+  top: 112px;
+  align-self: start;
+  max-height: calc(100vh - 136px);
+  overflow-y: auto;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.contents ol,
+.folded ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contents li[data-level="3"],
+.folded li[data-level="3"] {
+  padding-left: var(--mj-space-4);
+}
+
+.link {
+  display: block;
+  padding: 7px var(--mj-space-3);
+  border-radius: var(--mj-radius-s);
+  color: var(--mj-text-weak);
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--mj-text);
+}
+
+.contents .link[aria-current] {
+  font-weight: var(--mj-weight-strong);
+  color: var(--mj-on-tone);
+  background: var(--mj-tone);
+}
+
+.link:focus-visible,
+.folded summary:focus-visible {
+  outline: 3px solid var(--mj-focus);
+  outline-offset: -3px;
+}
+
+.folded {
+  display: none;
+  padding: var(--mj-space-4) var(--mj-space-5);
+  border: 2px solid var(--mj-ink);
+  border-radius: var(--mj-radius-l);
+}
+
+.folded summary {
+  font-size: 18px;
+  font-weight: var(--mj-weight-display);
+  cursor: pointer;
+}
+
+.folded ol {
+  margin-top: var(--mj-space-3);
+}
+
+.folded .link {
+  padding: 9px 0;
+  font-size: 17px;
+  color: var(--mj-text);
+}
+
+@media (max-width: 1000px) {
+  .contents {
+    display: none;
+  }
+
+  .folded {
+    display: block;
+  }
+}

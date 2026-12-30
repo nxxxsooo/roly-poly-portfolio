@@ -1,0 +1,402 @@
+.hero {
+  position: relative;
+  width: 100%;
+  /* Full-bleed starts at y=0; navigation clearance belongs inside the canvas. */
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--mj-on-field);
+  font-family: var(--mj-font-sans);
+  background:
+    radial-gradient(52% 62% at 71% 54%, var(--mj-field-glow) 0%, rgb(255 154 107 / 0%) 70%),
+    linear-gradient(180deg, var(--mj-field) 0%, var(--mj-field-deep) 100%);
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  /* in front of the text: the text is printed on the wall, the figure stands in front of it. The stage lets every
+     pointer through; the script routes grabs (see figure/mount.js) so links, buttons and text selection keep working */
+  z-index: 3;
+  pointer-events: none;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.content {
+  position: relative; /* no z-index: its children join the hero's stacking context, so a focused action can rise above the figure */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  max-width: 780px;
+  height: 100%;
+  padding: clamp(28px, 5vw, 72px) var(--mj-gutter);
+  padding-bottom: 150px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mj-space-2);
+  margin-bottom: var(--mj-space-5);
+  padding: 7px 14px;
+  border: 1.5px solid var(--mj-ink);
+  border-radius: var(--mj-radius-pill);
+  font-size: 13px;
+  font-weight: var(--mj-weight-strong);
+  letter-spacing: 0.01em;
+  color: var(--mj-ink);
+  text-decoration: none;
+  background: rgb(255 233 207 / 55%);
+  transition: background-color var(--mj-duration) var(--mj-ease);
+}
+
+.badge:hover {
+  background: var(--mj-cream);
+}
+
+.badge:focus-visible {
+  outline: 3px solid var(--mj-focus);
+  outline-offset: 3px;
+}
+
+.badgeDivider {
+  width: 1.5px;
+  height: 14px;
+  background: var(--mj-ink);
+  opacity: 0.5;
+}
+
+.title {
+  margin: 0;
+  max-width: 6.2em;
+  font-size: var(--mj-text-display);
+  font-weight: var(--mj-weight-display);
+  letter-spacing: var(--mj-track-display);
+  line-height: var(--mj-leading-display);
+}
+
+.role {
+  margin: 26px 0 0;
+  font-size: clamp(17px, 1.7vw, 24px);
+  font-weight: var(--mj-weight-strong);
+  letter-spacing: -0.01em;
+}
+
+.lede {
+  margin: 12px 0 0;
+  max-width: 31ch;
+  font-size: var(--mj-text-lede);
+  font-weight: var(--mj-weight-regular);
+  line-height: 1.4;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mj-space-3);
+  margin-top: 34px;
+}
+
+.actions > *:focus-visible,
+.badge:focus-visible {
+  /* the keyboard focus ring is never hidden behind the figure */
+  position: relative;
+  z-index: 5;
+}
+
+.hud {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mj-space-4);
+  height: 54px;
+  padding: 0 clamp(20px, 3vw, 40px);
+  pointer-events: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--mj-cream);
+}
+
+/* the hint and Reset only exist once the simulation is running */
+.stage[data-mode="sim"] .hud {
+  display: flex;
+}
+
+.hint {
+  opacity: 0.9;
+}
+
+.reset {
+  pointer-events: auto;
+  cursor: pointer;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: var(--mj-radius-pill);
+  font: 700 13px/1 var(--mj-font-sans);
+  color: var(--mj-ink);
+  background: var(--mj-cream);
+  transition: transform 0.15s;
+}
+
+.reset:hover {
+  transform: translateY(-1px);
+}
+
+.reset:active {
+  transform: translateY(1px);
+}
+
+.reset:focus-visible {
+  outline: 3px solid var(--mj-cream);
+  outline-offset: 3px;
+}
+
+.hudActions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--mj-space-3);
+}
+
+/* the way to the avatar picker: appears once the visitor has let go of something for the first time */
+.picture {
+  display: none;
+  align-items: center;
+  gap: var(--mj-space-2);
+  padding: 4px 16px 4px 5px;
+  border-radius: var(--mj-radius-pill);
+  font: 700 13px/1 var(--mj-font-sans);
+  color: var(--mj-ink);
+  text-decoration: none;
+  background: var(--mj-lime);
+  pointer-events: auto;
+  transition: transform 0.15s;
+}
+
+.picture img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--mj-cream);
+}
+
+.stage[data-played] .picture {
+  display: inline-flex;
+  animation: picturePop 0.55s var(--mj-ease);
+}
+
+.picture:hover {
+  transform: translateY(-1px);
+}
+
+.picture:focus-visible {
+  outline: 3px solid var(--mj-cream);
+  outline-offset: 3px;
+}
+
+@keyframes picturePop {
+  0% {
+    opacity: 0;
+    transform: translateY(26px) rotate(-7deg);
+  }
+
+  55% {
+    opacity: 1;
+    transform: translateY(-7px) rotate(4deg);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+/* ---- phones: the poster and the tap to play ---- */
+.wake {
+  display: none;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--mj-cream);
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.poster {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* The poster was composed at 390px. Its floor strip scales with the picture;
+     the live floor stays 54px from the bottom, so compensate as the phone widens. */
+  transform: translateY(calc((100vw - 390px) * 0.1384615385));
+}
+
+.wakeBar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mj-space-4);
+  height: 54px;
+  padding: 0 20px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.wakePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--mj-radius-pill);
+  font: 700 13px/1 var(--mj-font-sans);
+  color: var(--mj-ink);
+  background: var(--mj-cream);
+}
+
+.wakeIcon {
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 8px solid var(--mj-ink);
+}
+
+.wake:focus-visible {
+  outline: 3px solid var(--mj-cream);
+  outline-offset: -6px;
+}
+
+/* same query as TAP_TO_LOAD in HeroStage.tsx */
+@media (pointer: coarse) and (max-width: 760px) {
+  .wake {
+    display: block;
+  }
+}
+
+/* once it runs, the poster and the prompt go away */
+.stage[data-mode="sim"] .wake {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* the poster stays as a picture: nothing to wake */
+  .wake {
+    cursor: default;
+  }
+
+  .wakeBar {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    height: 100vh;
+    height: 100svh;
+    /* the text column ends about 425px down (490px on narrow phones, where it wraps more) and the figure, drawn at the phone
+       scale (the scene is 5.5 world units wide), is 86.4vw tall: tall enough that the figure at home never covers the text */
+    min-height: max(540px, calc(var(--hero-text, 425px) + 86.4vw));
+  }
+
+
+  /* The floating navigation lives at the bottom on phones. */
+  .content {
+    max-width: none;
+    justify-content: flex-start;
+    padding-top: 28px;
+    padding-bottom: 0;
+  }
+
+  .title {
+    font-size: clamp(56px, 17vw, 84px);
+  }
+
+  .role {
+    margin-top: 16px;
+    font-size: 16px;
+  }
+
+  .lede {
+    margin-top: 8px;
+    font-size: 15.5px;
+    max-width: 30ch;
+  }
+
+  .actions {
+    gap: var(--mj-space-2);
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 760px) {
+  .stage {
+    bottom: 88px;
+  }
+
+  /* no room for both: the hint has done its job by then */
+  .stage[data-played] .hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge,
+  .picture,
+  .reset {
+    transition: none;
+  }
+
+  .stage[data-played] .picture {
+    animation: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .hero {
+    --hero-text: 490px;
+  }
+}
+
+@media (max-width: 374px) and (pointer: coarse) {
+  /* Actions may wrap onto a second row. Reserve space after the actual
+     content so the poster's tap target cannot cover that row. */
+  .hero {
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .content {
+    height: auto;
+    padding-bottom: calc(86.4vw + 88px + 12px);
+  }
+}

@@ -1,0 +1,132 @@
+.footer {
+  width: 100%;
+  padding: var(--mj-space-5) var(--mj-gutter);
+  color-scheme: light;
+  font-family: var(--mj-font-sans);
+  color: var(--mj-text);
+  background: var(--mj-bg);
+}
+
+.card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mj-space-4);
+  max-width: var(--mj-content-width);
+  margin: 0 auto;
+  padding: var(--mj-space-4) var(--mj-space-5);
+  border: var(--mj-btn-border) solid var(--mj-ink);
+  border-radius: var(--mj-radius-l);
+  background: var(--mj-surface);
+}
+
+.copyright {
+  margin: 0;
+  font-size: var(--mj-text-small);
+  color: var(--mj-text-weak);
+}
+
+.copyright a {
+  color: var(--mj-text);
+  text-underline-offset: 4px;
+}
+
+.copyright strong {
+  font-weight: var(--mj-weight-strong);
+  color: var(--mj-text);
+}
+
+.links {
+  display: flex;
+  gap: var(--mj-space-2);
+}
+
+.control {
+  appearance: none;
+  display: inline-grid;
+  place-items: center;
+  width: var(--mj-btn-height-sm);
+  height: var(--mj-btn-height-sm);
+  padding: 0;
+  border: var(--mj-btn-border) solid var(--mj-ink);
+  border-radius: var(--mj-radius-pill);
+  font-size: 18px;
+  color: var(--mj-ink);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    transform var(--mj-duration) var(--mj-ease),
+    background-color var(--mj-duration) var(--mj-ease);
+}
+
+.control:hover,
+.control[aria-expanded="true"] {
+  transform: translateY(-2px);
+  background: var(--mj-lime);
+}
+
+.control:nth-child(4n + 2):hover,
+.control:nth-child(4n + 2)[aria-expanded="true"] {
+  background: var(--mj-field);
+}
+
+.control:nth-child(4n + 3):hover,
+.control:nth-child(4n + 3)[aria-expanded="true"] {
+  background: var(--mj-pink);
+}
+
+.control:nth-child(4n):hover,
+.control:nth-child(4n)[aria-expanded="true"] {
+  color: var(--mj-cream);
+  background: var(--mj-violet);
+}
+
+.control:focus-visible {
+  outline: 3px solid var(--mj-focus);
+  outline-offset: 3px;
+}
+
+/* the navigation floats over the bottom of the screen on phones; keep room for it */
+@media (max-width: 768px) {
+  .footer {
+    padding: var(--mj-space-4) var(--mj-space-3) calc(var(--mj-space-9) + env(safe-area-inset-bottom));
+  }
+
+  .card {
+    flex-direction: column;
+    padding: var(--mj-space-4) var(--mj-space-2);
+  }
+
+  .links {
+    gap: var(--mj-space-1);
+  }
+
+  .control {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 359px) {
+  .links {
+    gap: 2px;
+  }
+
+  .control {
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .control {
+    transition: none;
+  }
+
+  .control:hover,
+  .control[aria-expanded="true"] {
+    transform: none;
+  }
+}

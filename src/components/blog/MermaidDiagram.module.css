@@ -1,0 +1,40 @@
+.diagram,
+.error {
+  margin: 2em 0;
+  padding: var(--mj-space-5);
+  overflow-x: auto;
+  border-radius: var(--mj-radius-l);
+  background:
+    linear-gradient(to right, var(--mj-surface) 40%, transparent) left / 48px 100% no-repeat local,
+    linear-gradient(to left, var(--mj-surface) 40%, transparent) right / 48px 100% no-repeat local,
+    linear-gradient(to right, rgb(20 16 58 / 22%), transparent) left / 16px 100% no-repeat,
+    linear-gradient(to left, rgb(20 16 58 / 22%), transparent) right / 16px 100% no-repeat,
+    var(--mj-surface);
+}
+
+.diagram {
+  min-height: 160px;
+}
+
+/* Mermaid measures labels outside the article, so the article's text settings must not reach them */
+.diagram :is(p, span, div) {
+  max-width: none;
+  margin: 0;
+  letter-spacing: normal;
+  text-autospace: no-autospace;
+  text-wrap: wrap;
+}
+
+/* wide diagrams scroll sideways before their labels get too small to read */
+.diagram svg {
+  display: block;
+  min-width: calc(var(--diagram-width) * 0.82);
+  height: auto;
+  margin: 0 auto;
+}
+
+.error {
+  font-family: var(--mj-font-mono);
+  font-size: 13px;
+  white-space: pre-wrap;
+}

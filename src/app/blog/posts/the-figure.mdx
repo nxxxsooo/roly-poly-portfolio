@@ -1,0 +1,33 @@
+---
+title: "The figure"
+publishedAt: "2026-04-02"
+summary: "Sample note. How the homepage figure is wired, including a code sample."
+tag: "Sample"
+image: "/images/notes/figure.png"
+imageAlt: "Sample cover: three blocks in violet, lime and pink"
+---
+
+<En>
+
+## What it is
+
+The figure on the homepage is a small physics scene. You can drag it, throw the blocks, and swap the hat. This page is a sample so the notes index is not empty.
+
+## Labels
+
+The three blocks read whatever `figureBlocks` says in the site config. The sample words are notes, work and play.
+
+```ts
+export const figureBlocks = [
+  { name: "notes", bg: "#2a1f66", fg: "#ffe9cf" },
+  { name: "work", bg: "#c9f13d", fg: "#14103a" },
+  { name: "play", bg: "#ff9ecb", fg: "#14103a" },
+]
+```
+
+```mermaid
+flowchart LR
+    A[Grab] --> B[Let go] --> C[Stand up]
+```
+
+</En>

@@ -1,0 +1,477 @@
+/* Reading styles for notes and case studies. --mj-tone is the colour of the section around an element. */
+.prose {
+  font-size: var(--mj-text-read);
+  line-height: 1.7;
+  color: var(--mj-text);
+  overflow-wrap: break-word;
+  text-autospace: normal;
+}
+
+.prose :global([lang="zh-CN"]) {
+  line-height: 1.95;
+}
+
+/* text keeps a readable measure; pictures, tables, code and diagrams use the full column */
+.prose :is(p, ul, ol, h2, h3, h4, h5, h6, blockquote) {
+  max-width: var(--mj-reading-width);
+}
+
+.prose p:has(> .zoom) {
+  max-width: none;
+}
+
+.prose :is(p, ul, ol) {
+  margin: 0 0 1.35em;
+  text-wrap: pretty;
+}
+
+.prose section + section {
+  margin-top: clamp(72px, 9vw, 128px);
+}
+
+.prose :not(section) + section {
+  margin-top: clamp(56px, 7vw, 96px);
+}
+
+/* ---- opening ---- */
+.prose p[data-lead],
+.prose blockquote[data-kind="lead"] {
+  margin-bottom: 1.3em;
+  font-size: var(--mj-text-read-lead);
+  line-height: 1.45;
+  letter-spacing: var(--mj-track-body);
+}
+
+.prose :global([lang="zh-CN"]) :is(p[data-lead], blockquote[data-kind="lead"]) {
+  line-height: 1.7;
+}
+
+.prose blockquote[data-kind="lead"] {
+  font-weight: 600;
+}
+
+.prose p[data-cap]::first-letter {
+  float: left;
+  margin: 0.06em 0.14em 0 0;
+  padding: 0.08em 0.14em;
+  border-radius: 0.14em;
+  font-size: 4.3em;
+  font-weight: var(--mj-weight-display);
+  line-height: 0.9;
+  color: var(--mj-on-tone);
+  background: var(--mj-tone);
+}
+
+.prose :global([lang="zh-CN"]) p[data-cap]::first-letter {
+  font-size: 3.1em;
+}
+
+/* ---- headings ---- */
+.prose :is(h2, h3, h4, h5, h6) {
+  margin: 2em 0 0.6em;
+  font-weight: var(--mj-weight-display);
+  letter-spacing: var(--mj-track-title);
+  line-height: 1.2;
+  text-wrap: balance;
+  scroll-margin-top: 96px;
+}
+
+/* a printed label: the section colour runs behind every line of the heading */
+.prose h2 {
+  max-width: 100%;
+  margin: 0 0 0.85em;
+  padding-right: 0.6em; /* room for the label's own padding at a line end */
+  font-size: var(--mj-text-read-h2);
+  line-height: 1.36;
+}
+
+.prose h2 > span {
+  padding: 0.08em 0.3em 0.1em;
+  border-radius: 0.2em;
+  color: var(--mj-on-tone);
+  background: var(--mj-tone);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.prose h3 {
+  font-size: var(--mj-text-read-h3);
+}
+
+.prose :is(h4, h5, h6) {
+  font-size: 1.12em;
+  letter-spacing: var(--mj-track-body);
+}
+
+.prose :global([lang="zh-CN"]) :is(h2, h3, h4, h5, h6) {
+  letter-spacing: 0;
+}
+
+.prose :global([lang="zh-CN"]) h2 {
+  line-height: 1.5;
+}
+
+.prose :is(h2, h3, h4) + :is(h3, h4, h5) {
+  margin-top: 0;
+}
+
+.prose .anchor {
+  margin-left: 0.3em;
+  color: var(--mj-text-weak);
+  text-decoration: none;
+  opacity: 0;
+}
+
+.prose :is(h2, h3, h4, h5, h6):hover .anchor,
+.prose .anchor:focus-visible {
+  opacity: 1;
+}
+
+/* ---- inline ---- */
+.prose a:not(.anchor) {
+  border-radius: 0.2em;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--mj-field);
+  text-decoration-thickness: 0.14em;
+  text-underline-offset: 0.22em;
+  text-decoration-skip-ink: none;
+}
+
+.prose a:not(.anchor):hover {
+  color: var(--mj-ink);
+  background: var(--mj-field);
+}
+
+.prose a:focus-visible,
+.zoom:focus-visible {
+  outline: 3px solid var(--mj-focus);
+  outline-offset: 3px;
+}
+
+.prose strong {
+  font-weight: var(--mj-weight-strong);
+}
+
+.prose mark {
+  padding: 0.05em 0.22em;
+  border-radius: 0.2em;
+  color: var(--mj-on-tone);
+  background: var(--mj-tone);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.prose :not(pre) > code {
+  padding: 0.14em 0.4em;
+  border-radius: 0.35em;
+  font-family: var(--mj-font-mono);
+  font-size: 0.84em;
+  background: rgb(20 16 58 / 9%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.prose kbd {
+  padding: 0.1em 0.5em 0.16em;
+  border: 2px solid var(--mj-ink);
+  border-bottom-width: 5px;
+  border-radius: 0.4em;
+  font-family: inherit;
+  font-size: 0.82em;
+  font-weight: var(--mj-weight-strong);
+  background: var(--mj-surface);
+}
+
+/* ---- lists ---- */
+.prose :is(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+
+.prose li {
+  position: relative;
+  margin-bottom: 0.7em;
+  padding-left: 1.75em;
+}
+
+.prose ol > li {
+  margin-bottom: 0.9em;
+  padding-left: 2.6em;
+}
+
+.prose li::before {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid var(--mj-ink);
+  background: var(--mj-tone);
+  content: "";
+}
+
+.prose ul > li::before {
+  top: calc(0.5lh - 0.32em);
+  left: 0.2em;
+  width: 0.64em;
+  height: 0.64em;
+  border-radius: 0.16em;
+}
+
+.prose li ul > li::before {
+  border-radius: 50%;
+  background: transparent;
+}
+
+.prose ol > li::before {
+  top: calc(0.5lh - 0.875em);
+  left: 0;
+  display: grid;
+  place-items: center;
+  min-width: 1.75em;
+  height: 1.75em;
+  border-radius: var(--mj-radius-pill);
+  font-weight: var(--mj-weight-display);
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--mj-on-tone);
+  content: counter(list-item);
+}
+
+.prose li > :is(ul, ol) {
+  margin: 0.7em 0 0;
+}
+
+.prose li > p {
+  margin-bottom: 0.7em;
+}
+
+.prose :global(.task-list-item)::before {
+  content: none;
+}
+
+.prose :global(.task-list-item) input {
+  position: absolute;
+  top: calc(0.5lh - 0.5em);
+  left: 0;
+  width: 1em;
+  height: 1em;
+  margin: 0;
+  accent-color: var(--mj-ink);
+}
+
+/* ---- quotes and highlight blocks ---- */
+.prose blockquote {
+  margin: 0 0 1.5em;
+}
+
+.prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.prose blockquote:is([data-kind="quote"], [data-kind="pull"]) {
+  position: relative;
+  margin: 2.2em 0;
+  padding-left: 72px;
+}
+
+.prose blockquote:is([data-kind="quote"], [data-kind="pull"])::before {
+  position: absolute;
+  top: 0.05em;
+  left: 0;
+  display: grid;
+  place-items: start center;
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  padding-top: 5px;
+  border: 2px solid var(--mj-ink);
+  border-radius: var(--mj-radius-pill);
+  font-family: Georgia, serif;
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--mj-on-tone);
+  background: var(--mj-tone);
+  content: "\201C";
+}
+
+.prose blockquote[data-kind="quote"] {
+  padding-top: 5px; /* the first line sits level with the badge */
+  font-size: 1.08em;
+}
+
+.prose blockquote[data-kind="pull"] {
+  max-width: 900px;
+  font-size: clamp(24px, 2.6vw, 36px);
+  font-weight: var(--mj-weight-strong);
+  letter-spacing: -0.015em;
+  line-height: 1.32;
+}
+
+.prose :global([lang="zh-CN"]) blockquote[data-kind="pull"] {
+  letter-spacing: 0;
+  line-height: 1.55;
+}
+
+.prose blockquote[data-kind="note"] {
+  margin: 2em 0;
+  padding: 1.35em 1.5em;
+  border-radius: var(--mj-radius-l);
+  color: var(--mj-on-tone);
+  background: var(--mj-tone);
+}
+
+.prose blockquote[data-kind="note"] > p:first-child > strong:first-child {
+  font-size: 1.16em;
+}
+
+.prose blockquote[data-kind="note"] a:not(.anchor) {
+  text-decoration-color: currentcolor;
+}
+
+.prose blockquote[data-kind="note"] code {
+  color: var(--mj-ink);
+  background: var(--mj-surface);
+}
+
+/* ---- rule: three printed dots ---- */
+.prose hr {
+  width: 84px;
+  height: 16px;
+  margin: 3.4em 0;
+  border: 0;
+  background:
+    radial-gradient(circle at 8px 8px, var(--mj-field) 7.5px, transparent 8px),
+    radial-gradient(circle at 42px 8px, var(--mj-pink) 7.5px, transparent 8px),
+    radial-gradient(circle at 76px 8px, var(--mj-violet) 7.5px, transparent 8px);
+}
+
+.prose hr:last-child {
+  display: none;
+}
+
+/* ---- pictures ---- */
+.prose picture,
+.prose picture img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.prose picture {
+  margin: 2em 0;
+}
+
+.prose p:has(> .zoom) {
+  margin: 2em 0;
+}
+
+.zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--mj-radius-l);
+  background: var(--mj-surface);
+  cursor: zoom-in;
+}
+
+.zoom img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.caption {
+  display: block;
+  max-width: var(--mj-reading-width);
+  margin-top: 0.8em;
+  font-size: 0.8em;
+  line-height: 1.5;
+  color: var(--mj-text-weak);
+}
+
+/* ---- tables ---- */
+/* the shaded edge shows only while there is more to scroll to on that side */
+.table {
+  margin: 2em 0;
+  overflow-x: auto;
+  border: 2px solid var(--mj-ink);
+  border-radius: var(--mj-radius-l);
+  background:
+    linear-gradient(to right, var(--mj-surface) 40%, transparent) left / 48px 100% no-repeat local,
+    linear-gradient(to left, var(--mj-surface) 40%, transparent) right / 48px 100% no-repeat local,
+    linear-gradient(to right, rgb(20 16 58 / 22%), transparent) left / 16px 100% no-repeat,
+    linear-gradient(to left, rgb(20 16 58 / 22%), transparent) right / 16px 100% no-repeat,
+    var(--mj-surface);
+}
+
+.table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86em;
+  line-height: 1.5;
+}
+
+.table :is(th, td) {
+  min-width: 7.5em;
+  padding: 0.95em 1.25em;
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  font-weight: var(--mj-weight-display);
+  color: var(--mj-on-tone);
+  background: var(--mj-tone);
+}
+
+.table td {
+  border-top: 1.5px solid var(--mj-line);
+}
+
+.table tbody tr:first-child td {
+  border-top: 2px solid var(--mj-ink);
+}
+
+.table td:first-child {
+  font-weight: var(--mj-weight-strong);
+}
+
+/* Markdown needs a header row even when it is left empty */
+.table thead:not(:has(th:not(:empty))) {
+  display: none;
+}
+
+.table thead:not(:has(th:not(:empty))) + tbody tr:first-child td {
+  border-top: 0;
+}
+
+@media (max-width: 760px) {
+  .prose ol > li {
+    padding-left: 2.4em;
+  }
+
+  .prose blockquote:is([data-kind="quote"], [data-kind="pull"]) {
+    padding: 64px 0 0;
+  }
+
+  .prose blockquote[data-kind="note"] {
+    padding: 1.2em;
+  }
+
+  .table :is(th, td) {
+    padding: 0.8em 0.95em;
+  }
+
+  /* three or more columns scroll sideways instead of turning into tall slivers */
+  .table table:has(tr > :nth-child(3)) {
+    width: max-content;
+    min-width: 100%;
+  }
+
+  .table :is(th, td) {
+    max-width: 20em;
+  }
+}

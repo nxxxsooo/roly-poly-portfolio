@@ -1,0 +1,128 @@
+.header {
+  position: fixed;
+  top: 16px;
+  left: 0;
+  z-index: 9;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 8px;
+}
+
+.navigation {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  --glass-tint: rgba(255, 255, 255, 0.72);
+  --glass-fg: #132338;
+  --glass-soft: #33465b;
+  --glass-rim: rgba(255, 255, 255, 0.85);
+}
+
+.glassNav:global(.nimbus-nav) {
+  --n-tint: var(--glass-tint);
+  --n-fg: var(--glass-fg);
+  --n-fg-soft: var(--glass-soft);
+  --n-rim: var(--glass-rim);
+
+  :global(.nimbus-item) {
+    color: var(--glass-soft);
+  }
+
+  :global(.nimbus-item):hover,
+  :global(.nimbus-item)[aria-current="page"] {
+    color: var(--glass-fg);
+  }
+}
+
+.searchTrigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--glass-soft);
+  background: var(--glass-tint);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 1px var(--glass-rim);
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    transform 160ms ease;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  &:hover {
+    color: var(--glass-fg);
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--mj-focus);
+    outline-offset: 2px;
+  }
+}
+
+/* Paint both exposed viewport edges without changing either page's content. */
+:global(html):has(header.header),
+:global(body):has(header.header) {
+  background: linear-gradient(
+      to bottom,
+      var(--full-bleed-top) 0% 50%,
+      var(--full-bleed-bottom) 50% 100%
+    )
+    fixed;
+  background-color: var(--full-bleed-top);
+}
+
+:global(body):has(header.header) > :global(footer) {
+  background: var(--full-bleed-bottom);
+}
+
+@media (max-width: 1000px) {
+  .navigation :global(.nimbus-item) {
+    padding: 0 13px;
+  }
+
+  .navigation :global(.nimbus-label) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    top: auto;
+    bottom: 22px;
+  }
+
+  .navigation {
+    gap: 3px;
+  }
+
+  .searchTrigger {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .searchTrigger {
+    transition: none;
+  }
+}

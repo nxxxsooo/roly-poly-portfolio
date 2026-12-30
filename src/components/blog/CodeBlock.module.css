@@ -1,0 +1,64 @@
+.wrapper {
+  margin: 2em 0;
+  overflow: hidden;
+  border-radius: var(--mj-radius-l);
+  color: #e1e4e8;
+  background: var(--mj-ink);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--mj-space-3) var(--mj-space-3) 0 var(--mj-space-5);
+}
+
+.label {
+  font-family: var(--mj-font-mono);
+  padding: 5px 10px;
+  border-radius: var(--mj-radius-pill);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--mj-ink);
+  background: var(--mj-lime);
+}
+
+.copy {
+  min-height: 32px;
+  padding: 0 var(--mj-space-3);
+  border: 0;
+  border-radius: var(--mj-radius-s);
+  font: 700 13px/1 var(--mj-font-sans);
+  color: var(--mj-cream);
+  background: transparent;
+  cursor: pointer;
+}
+
+.copy:hover {
+  background: rgb(255 255 255 / 12%);
+}
+
+.copy:focus-visible {
+  outline: 3px solid var(--mj-lime);
+  outline-offset: -3px;
+}
+
+.shikiWrap {
+  overflow-x: auto;
+}
+
+.shikiWrap :global(pre) {
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  padding: var(--mj-space-2) var(--mj-space-5) var(--mj-space-5);
+  background: transparent !important;
+  font-size: 16px;
+  line-height: 1.65;
+  white-space: pre;
+}
+
+.shikiWrap :global(code) {
+  font-family: var(--mj-font-mono);
+}
