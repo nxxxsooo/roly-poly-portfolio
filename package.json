@@ -8,7 +8,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "figure:render": "node scripts/figure-render/render.mjs render",
+    "figure:export": "node scripts/figure-render/render.mjs export"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "0.14.0",

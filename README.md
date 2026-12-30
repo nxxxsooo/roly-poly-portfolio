@@ -37,6 +37,24 @@ On a phone, tap the still image to start the scene. With reduced motion, it stay
 
 Open `/?tune` with motion enabled to try physics settings. The panel's **Copy JSON** button exports your settings; put the values you want to keep in [`params.js`](src/components/home/figure/params.js).
 
+## Figure kit
+
+![The 18 expressions on a cream background](docs/expressions.png)
+
+[`assets/figure/expressions/`](assets/figure/expressions/) contains 1024 × 1024 transparent PNGs: 18 expressions in bust, head, and face crops, plus six full-body views. The face crop omits the torso. [`assets/figure/models/`](assets/figure/models/) contains two binary glTF models, one with the navy cap and one with the lime bucket hat.
+
+The tools use a headless Chrome installation and the same procedural geometry as the homepage. Set `CHROME` to the browser executable if it isn't found automatically.
+
+```sh
+npm run figure:render -- --expression laugh --view head --output ./renders
+npm run figure:render -- --expression smile --view full --turn 0.6 --background cream --size 1024 --output ./renders
+npm run figure:export
+```
+
+Use the expression name from a PNG filename. `--view` accepts `bust`, `head`, `face`, or `full`; `--background` accepts `transparent` (the default), `orange`, `cream`, or a quoted `#rrggbb` color. Use `--hat cap`, `--hat bucket`, or `--hat none`, and give `--turn` in radians. For a batch, pass `--jobs path/to/jobs.json` with an array of objects such as `{"name":"laugh-head","expression":"laugh","view":"head","size":1024}`.
+
+To export into a separate directory and render original and GLB round-trip previews, run `npm run figure:export -- --output ./model-check --preview`. The GLBs include geometry, materials, and embedded textures. The jacket and hat height textures are approximated with glTF normal maps. Studio lighting, per-material reflection strengths, and the homepage physics are supplied by the renderer or viewer rather than stored in the models.
+
 ## License and credits
 
-The original template code and the figure likeness are [MIT licensed](LICENSE). The figure is modeled on Mingjian Shao. The navigation adapts Guglielmo Giannattasio's Nimbus UI Liquid Glass Navbar. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for third-party terms.
+The original template code, figure likeness, PNGs, and GLBs are [MIT licensed](LICENSE). The figure is modeled on Mingjian Shao. The navigation adapts Guglielmo Giannattasio's Nimbus UI Liquid Glass Navbar. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for third-party terms.
