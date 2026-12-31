@@ -14,6 +14,7 @@ const { values: flags } = parseArgs({ args, options: {
   expression: { type: 'string' },
   view: { type: 'string' },
   hat: { type: 'string' },
+  arms: { type: 'string' },
   size: { type: 'string' },
   turn: { type: 'string' },
   background: { type: 'string' },
@@ -25,9 +26,11 @@ const stem = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 if (mode !== 'render' && mode !== 'export') throw new Error('Use figure:render or figure:export');
 const out = flags.output ?? (mode === 'export' ? 'assets/figure/models' : '.local/figure-renders');
 const jobs = mode === 'export'
-  ? ['cap', 'bucket'].map((hat) => ({
-    name: hat === 'cap' ? 'roly-poly-navy' : 'roly-poly-lime', hat, preview: flags.preview,
-  }))
+  ? [
+    { name: 'roly-poly-navy', hat: 'cap' },
+    { name: 'roly-poly-lime', hat: 'bucket' },
+    { name: 'roly-poly-navy-full-arms', hat: 'cap', arms: 'full' },
+  ].map((job) => ({ ...job, preview: flags.preview }))
   : flags.jobs
     ? JSON.parse(await readFile(flags.jobs, 'utf8'))
     : [{
@@ -35,6 +38,7 @@ const jobs = mode === 'export'
       expression: flags.expression,
       view: flags.view,
       hat: flags.hat === 'none' ? null : flags.hat,
+      arms: flags.arms,
       size: flags.size === undefined ? undefined : Number(flags.size),
       turn: flags.turn === undefined ? undefined : Number(flags.turn),
       background: flags.background === 'transparent' ? null : flags.background,

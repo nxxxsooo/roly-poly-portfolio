@@ -144,9 +144,9 @@ function openMouth(w, h, wail = false) {
   return g;
 }
 
-export function buildExpression(name, hatId, view) {
+export function buildExpression(name, hatId, view, arms) {
   const e = EXPRESSIONS[name];
-  const bust = buildModelBust();
+  const bust = buildModelBust(arms);
   refineTorso(bust.torso);
   const face = bust.head.children[0];
   const parts = face.children;

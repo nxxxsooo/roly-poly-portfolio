@@ -41,7 +41,7 @@ Open `/?tune` with motion enabled to try physics settings. The panel's **Copy JS
 
 ![The 18 expressions on a cream background](docs/expressions.png)
 
-[`assets/figure/expressions/`](assets/figure/expressions/) contains 1024 × 1024 transparent PNGs: 18 expressions in bust, head, and face crops, plus six full-body views. The face crop omits the torso. [`assets/figure/models/`](assets/figure/models/) contains two binary glTF models, one with the navy cap and one with the lime bucket hat.
+[`assets/figure/expressions/`](assets/figure/expressions/) contains 1024 × 1024 transparent PNGs: 18 expressions in bust, head, and face crops, plus six full-body views. The face crop omits the torso. [`assets/figure/models/`](assets/figure/models/) contains three GLBs: the navy cap and lime bucket hat with the character's usual short glasses arms, plus a navy-cap variant with full-length arms. Use `--arms full` to render that option, or set `"arms":"full"` on a batch job.
 
 The tools use a headless Chrome installation and the same procedural geometry as the homepage. Set `CHROME` to the browser executable if it isn't found automatically.
 

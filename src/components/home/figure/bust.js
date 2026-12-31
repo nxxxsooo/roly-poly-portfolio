@@ -33,7 +33,25 @@ function limb(a, b, r, mat) {
   return m;
 }
 
-export function buildBust() {
+function glassesArm(s, mat, arms) {
+  const hinge = [s * 0.495, 0, 0.72];
+  const radius = 0.019;
+  if (arms !== 'full') return limb(hinge, [s * 0.74, -0.01, 0], radius, mat);
+
+  // Keep the hinge fixed; the temple follows the skull and hooks over the ear.
+  const temple = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(...hinge),
+    new THREE.Vector3(s * 0.583, -0.004, 0.46),
+    new THREE.Vector3(s * 0.629, 0.012, 0.367),
+    new THREE.Vector3(s * 0.691, 0.036, 0.248),
+    new THREE.Vector3(s * 0.73, 0.065, 0.11),
+    new THREE.Vector3(s * 0.737, 0.085, -0.025),
+    new THREE.Vector3(s * 0.731, 0.015, -0.139),
+  ]);
+  return new THREE.Mesh(new THREE.TubeGeometry(temple, 20, radius, 10), mat);
+}
+
+export function buildBust({ arms = 'short' } = {}) {
   // ---- materials ----
   const fabricBump = canvasTexture(128, 128, (g, w, h) => {
     const img = g.createImageData(w, h);
@@ -133,7 +151,7 @@ export function buildBust() {
     const lens = new THREE.Mesh(new THREE.CircleGeometry(0.222, 40), lensMat);
     lens.position.set(s * 0.27, -0.02, 0.735);
     face.add(rim, lens);
-    face.add(limb([s * 0.495, 0.0, 0.72], [s * 0.74, -0.01, 0.0], 0.019, frameMat));
+    face.add(glassesArm(s, frameMat, arms));
 
     const b = shadowed(new THREE.Mesh(new THREE.CapsuleGeometry(0.03, 0.17, 4, 10), brow), true, false);
     b.rotation.z = Math.PI / 2 + s * 0.12; b.position.set(s * 0.27, 0.315, 0.655);

@@ -4,19 +4,19 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { buildBust } from '/src/components/home/figure/bust.js';
 import { D } from '/src/components/home/figure/dims.js';
 
-export function buildModelBust() {
+export function buildModelBust(arms) {
   const random = Math.random;
   let seed = 101;
   Math.random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 2 ** 32);
   try {
-    return buildBust();
+    return buildBust({ arms });
   } finally {
     Math.random = random;
   }
 }
 
-export function buildModel(hatId) {
-  const { torso, head, hats } = buildModelBust();
+export function buildModel(hatId, arms) {
+  const { torso, head, hats } = buildModelBust(arms);
   const model = new THREE.Group();
   const hat = hats[hatId].root;
 
@@ -55,8 +55,8 @@ function normalFromBump(bump, scale) {
   return texture;
 }
 
-export async function exportModel(hatId) {
-  const model = buildModel(hatId);
+export async function exportModel(hatId, arms) {
+  const model = buildModel(hatId, arms);
   const processed = new Set();
   model.traverse((part) => {
     part.userData = part.isMesh ? { castShadow: part.castShadow, receiveShadow: part.receiveShadow } : {};
